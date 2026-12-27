@@ -5,7 +5,7 @@ name:
   display: Wenqi Guo
   given: Wenqi
   family: Guo
-role: PhD Student
+role: PhD Candidate
 affiliations:
   - name: Sun Yat-sen University
     url: https://www.sysu.edu.cn/sysuen/
@@ -14,5 +14,8 @@ bio: |
   Aerospace Engineering from the university's School of Aeronautics and Astronautics.
 
 education:
+  - degree: PhD Candidate
+    institution: Sun Yat-sen University
+    current: true
   - degree: Bachelor's Degree in Aerospace Engineering
     institution: School of Aeronautics and Astronautics, Sun Yat-sen University

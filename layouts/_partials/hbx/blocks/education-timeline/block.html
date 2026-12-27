@@ -1,0 +1,5 @@
+{{ $profile := partial "functions/get_author_profile" .wcBlock.content.username }}
+<div class="max-w-4xl mx-auto px-4">
+  <h1 class="mb-8 text-3xl font-bold text-gray-900 dark:text-white">{{ $profile.title }} · {{ .wcPage.Title }}</h1>
+  {{ partial "education-timeline.html" $profile.education }}
+</div>

@@ -1,0 +1,22 @@
+{{ with . }}
+  <h2 class="flex items-center gap-4 mb-5 text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+    <span class="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+      {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+    </span>
+    {{ i18n "education" | default "Education" }}
+  </h2>
+  <ol class="education-timeline">
+    {{ range . }}
+      <li class="text-primary-600 dark:text-primary-400" {{ if .current }}aria-current="step"{{ end }}>
+        <div class="education-card rounded-xl border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-gray-800/90 shadow-sm">
+          <h3 class="font-semibold text-gray-900 dark:text-white">{{ .degree }}</h3>
+          <span class="text-sm font-medium">
+            {{ with .start }}{{ . }} – {{ end }}
+            {{ if .current }}Present{{ else }}{{ .end | default "Completed" }}{{ end }}
+          </span>
+          <p class="text-sm text-gray-700 dark:text-gray-300">{{ .institution }}</p>
+        </div>
+      </li>
+    {{ end }}
+  </ol>
+{{ end }}

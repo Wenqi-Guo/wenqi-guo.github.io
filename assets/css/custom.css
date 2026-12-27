@@ -1,0 +1,74 @@
+.education-timeline {
+  --gap: 0.875rem;
+  display: grid;
+  gap: var(--gap);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.education-timeline li {
+  position: relative;
+  padding-inline-start: 1.75rem;
+}
+
+/* Connect the centers of adjacent markers even when a card wraps. */
+.education-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: calc(0px - var(--gap));
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.education-timeline li:first-child::before {
+  top: 50%;
+}
+
+.education-timeline li:last-child::before {
+  bottom: 50%;
+}
+
+.education-timeline li::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: white;
+}
+
+.dark .education-timeline li::after {
+  background: var(--color-gray-900);
+}
+
+.education-timeline li[aria-current]::after {
+  background: currentColor;
+}
+
+.education-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.education-card p {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 36rem) {
+  .education-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.65rem 0.8rem;
+  }
+}
