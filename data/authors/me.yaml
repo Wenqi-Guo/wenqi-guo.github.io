@@ -15,6 +15,9 @@ bio: |
 education:
   - degree: PhD Candidate, Aeronautical and Astronautical Science and Technology
     institution: School of Aeronautics and Astronautics, Sun Yat-sen University
+    start: "2024"
     current: true
   - degree: Bachelor, Aerospace Engineering
     institution: School of Aeronautics and Astronautics, Sun Yat-sen University
+    start: "2019"
+    end: "2024"
