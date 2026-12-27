@@ -3,7 +3,7 @@ hugoblox:
   identity:
     name: WenqiGuo
     type: person
-    description: "Wenqi Guo is a PhD candidate at Sun Yat-sen University."
+    description: "WenqiGuo is a PhD candidate at Sun Yat-sen University."
   theme:
     mode: system
     pack: default

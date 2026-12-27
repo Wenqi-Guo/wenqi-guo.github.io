@@ -1,0 +1,7 @@
+{{- $size := . | default 32 -}}
+{{- $image := or (resources.Get "media/icons/custom/icons.jpg") (resources.Get "media/icon.svg") (resources.Get "media/icon.png") -}}
+{{- $svg := eq $image.MediaType.SubType "svg" -}}
+{{- if not $svg -}}
+  {{- $image = $image.Fill (printf "%dx%d Center png" $size $size) -}}
+{{- end -}}
+{{- return (dict "resource" $image "type" $image.MediaType.Type "is_svg" $svg "RelPermalink" $image.RelPermalink "Permalink" $image.Permalink) -}}

@@ -1,23 +1,23 @@
-# 三页式学术主页模板
+# Academic Website Template
 
-使用 Hugo 和 HugoBlox 搭建个人学术主页。模板包含 Home、Research 和 CV 三个英文页面。首页与简历共用一份教育经历，修改一次即可同步更新。
+Build a personal academic website with Hugo and HugoBlox. The template includes Home, Research, and CV pages in English. Home and CV share an education timeline, so you only need to update it once.
 
-## 快速开始
+## Quick start
 
-1. 将模板复制到自己的仓库，克隆到本地并进入项目根目录。
-2. 安装 Hugo Extended 0.162.1、Go、Node.js 22 和 pnpm 10.14.0。
-3. 运行以下命令，首次启动时需要联网下载依赖和 Hugo 模块。
+1. Copy the template into your own repository, clone it, and open the project directory.
+2. Install Hugo Extended 0.162.1, Go, Node.js 22, and pnpm 10.14.0.
+3. Run the commands below. The first run requires an internet connection to download dependencies and Hugo modules.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [本地预览](http://localhost:1313/)。修改 Markdown 或 YAML 文件并保存后，浏览器会自动刷新。
+Open the [local preview](http://localhost:1313/). The browser refreshes automatically when you save changes to Markdown or YAML files.
 
-## 替换个人资料
+## Customize your profile
 
-在 [data/authors/me.yaml](data/authors/me.yaml) 中填写自己的资料。保留 `slug: me` 和文件名，首页及 CV 通过 `me` 读取这份数据。
+Edit [data/authors/me.yaml](data/authors/me.yaml) with your own details. Keep the filename and `slug: me` unchanged so Home and CV can both find your profile.
 
 ```yaml
 schema: hugoblox/author/v1
@@ -46,28 +46,29 @@ education:
     end: "2022"
 ```
 
-- `bio` 是 biography 的缩写，对应首页 About 下的简介正文。`|` 表示下方是多行文本，每行需缩进两个空格。
-- `education` 按填写顺序显示。在读经历使用 `current: true`，结束时间会显示为 Present。已完成的经历填写 `start` 和 `end`，年份用引号包裹。
-- 用自己的方形头像替换 `assets/media/authors/me.png`，保持路径和文件名不变。
+- **Biography** — The `bio` field supplies the text under About on the home page. The YAML `|` marker lets you write multiple lines. Indent each line by two spaces.
+- **Education** — Entries appear in the order you list them. For an ongoing degree, set `current: true` to display Present as the end date. For a completed degree, provide both `start` and `end`. Put years in quotes.
+- **Profile photo** — Replace `assets/media/authors/me.jpg` with a square photo.
+- **Site icon** — Replace `assets/media/icons/custom/icons.jpg` with a square image that stays recognizable at small sizes. Hugo generates PNG icons for browser tabs and mobile home screens during the build.
 
-## 编辑页面
+## Edit the pages
 
-| 页面 | 文件 | 修改方法 |
+| Page | File | What to edit |
 | --- | --- | --- |
-| Home | [content/_index.md](content/_index.md) | 配置首页布局和背景。如需更改 About 标题，在 `username: me` 下方同级添加 `about_title: "自定义标题"`。 |
-| Research | [content/research.md](content/research.md) | 将第二条 `---` 下方的占位文字替换为研究方向、论文列表和链接。 |
-| CV | [content/cv.md](content/cv.md) | 保留 `education: me` 显示教育时间线，在第二条 `---` 下方用 Markdown 添加工作经历、奖项等内容。 |
+| Home | [content/_index.md](content/_index.md) | Adjust the layout and background. To rename the About section, add `about_title: "About Me"` below `username: me` at the same indentation level. |
+| Research | [content/research.md](content/research.md) | Replace the text below the second `---` with your research interests, publications, and links. |
+| CV | [content/cv.md](content/cv.md) | Keep `education: me` to display the timeline. Add work experience, awards, and other sections in Markdown below the second `---`. |
 
-在 [config/_default/menus.yaml](config/_default/menus.yaml) 修改导航名称和链接。`weight` 越小，菜单项越靠左。时间线样式位于 [assets/css/custom.css](assets/css/custom.css)。
+Edit navigation labels and links in [config/_default/menus.yaml](config/_default/menus.yaml). Items with lower `weight` values appear farther left. To change the timeline styling, edit [assets/css/custom.css](assets/css/custom.css).
 
-## 构建与发布
+## Build and deploy
 
-发布前请检查以下内容，确保站点和仓库使用自己的信息。
+Before publishing, review your profile, images, and all three pages. Update the following settings for your site.
 
-- 在 `config/_default/params.yaml` 中修改 `hugoblox.identity.name` 和 `description`，并检查页脚的版权设置。
-- 在 `config/_default/hugo.yaml` 中将 `baseURL` 改为自己的站点地址，保留末尾的 `/`。项目站点的地址还需包含仓库名。
-- 在 `package.json` 中更新项目名称和描述，确认头像、个人资料及三个页面均已替换。
+- In `config/_default/params.yaml`, set `name` and `description` under `hugoblox.identity` and review the footer copyright settings.
+- In `config/_default/hugo.yaml`, set `baseURL` to your site's URL, including the trailing slash. For a GitHub Pages project site, include the repository name in the URL.
+- In `package.json`, update the project name and description.
 
-运行 `pnpm build` 生成静态站点和 Pagefind 搜索索引。输出目录为 `public/`，无需提交。
+Run `pnpm build` to generate the static site and Pagefind search index. The build writes both to `public/`, which you can leave out of version control.
 
-使用 GitHub Pages 时，在仓库的 **Settings → Pages** 中将发布来源选为 **GitHub Actions**。推送到 `main` 分支后，现有工作流会使用 GitHub Pages 提供的地址构建并部署站点。
+To deploy with GitHub Pages, open **Settings → Pages** in your repository and select **GitHub Actions** as the publishing source. Each push to `main` triggers the included workflow, which builds and deploys the site using the URL provided by GitHub Pages.
