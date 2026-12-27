@@ -3,8 +3,8 @@ main:
     url: /
     weight: 10
   - name: Research
-    url: /#papers
+    url: research/
     weight: 20
   - name: CV
-    url: experience/
+    url: cv/
     weight: 30

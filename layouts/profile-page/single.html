@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <article class="max-w-4xl mx-auto px-4 py-16" data-pagefind-body>
+    {{ $profile := dict }}
+    {{ with .Params.education }}
+      {{ $profile = partial "functions/get_author_profile" . }}
+    {{ end }}
+    <h1 class="mb-8 text-3xl font-bold text-gray-900 dark:text-white" data-pagefind-meta="title">
+      {{ with $profile.title }}{{ . }} · {{ end }}{{ .Title }}
+    </h1>
+    {{ partial "education-timeline.html" $profile.education }}
+    {{ with .Content }}
+      <div class="prose dark:prose-invert max-w-none">{{ . }}</div>
+    {{ end }}
+  </article>
+{{ end }}
