@@ -15,6 +15,7 @@ hugoblox:
     avatar_shape: circle
   header:
     enable: true
+    show_title: false
     style: navbar
     sticky: true
     align: center

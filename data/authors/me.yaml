@@ -2,15 +2,15 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: 
+  display: Wenqi Guo
   given: Wenqi
   family: Guo
 role: PhD Candidate
 affiliations:
   - name: Sun Yat-sen University
 bio: |
-  I am a PhD Candidate at Sun Yat-sen University. I earned my bachelor's degree in
-  Aerospace Engineering from the university's School of Aeronautics and Astronautics.
+  I am a Ph.D. candidate at Sun Yat-sen University. 
+  My research interests focus on dust dynamics associated with active asteroids and planetary defense.
 
 education:
   - degree: PhD Candidate, Aeronautical and Astronautical Science and Technology
