@@ -1,6 +1,6 @@
 # Academic Website Template
 
-Build a personal academic website with Hugo and HugoBlox. The site includes Home, Research, and Publications pages in English. The CV link opens a PDF in the same tab.
+Build a personal academic website with Hugo and HugoBlox. The site includes Home, Research, Awards, and Publications pages in English. The CV link opens a PDF in the same tab.
 
 ## Quick start
 
@@ -28,7 +28,7 @@ name:
   given: "Your Given Name"
   family: "Your Family Name"
 links:
-  - icon: at-symbol
+  - icon: envelope
     url: mailto:you@example.com
 role: "Your Position"
 affiliations:
@@ -49,7 +49,7 @@ education:
     end: "2022"
 ```
 
-- **Contact email** — Replace the address after `mailto:` with your public email. It appears directly below your name.
+- **Contact email** — Replace the address after `mailto:` with your public email. It appears with an envelope icon below your affiliation.
 - **Biography** — The `bio` field supplies the text under About on the home page. The YAML `|` marker lets you write multiple lines. Indent each line by two spaces.
 - **Education** — Entries appear in the order you list them. For an ongoing degree, set `current: true` to display Present as the end date. For a completed degree, provide both `start` and `end`. Put years in quotes.
 - **Profile photo** — Replace `assets/media/authors/me.jpg` with a square photo.
@@ -61,6 +61,7 @@ education:
 | --- | --- | --- |
 | Home | [content/_index.md](content/_index.md) | Adjust the layout and background. To rename the About section, add `about_title: "About Me"` below `username: me` at the same indentation level. |
 | Research | [content/research.md](content/research.md) | Replace the text below the second `---` with your research interests and links. |
+| Awards | [content/awards.md](content/awards.md) | Replace the placeholder with your awards and honors. |
 | Publications | [content/publications.md](content/publications.md) | Replace the placeholder with your list of publications. |
 | CV | [static/uploads/cv.pdf](static/uploads/cv.pdf) | Replace the PDF to update your CV. Changes to your profile do not update this file automatically. The old `/cv/` address also opens this PDF. |
 
@@ -68,7 +69,7 @@ Edit navigation labels and links in [config/_default/menus.yaml](config/_default
 
 ## Build and deploy
 
-Before publishing, review your profile, images, and all three pages. Update the following settings for your site.
+Before publishing, review your profile, images, and all four pages and the CV. Update the following settings for your site.
 
 - In `config/_default/params.yaml`, set `name` and `description` under `hugoblox.identity` and review the footer copyright settings.
 - In `config/_default/hugo.yaml`, set `baseURL` to your site's URL, including the trailing slash. For a GitHub Pages project site, include the repository name in the URL.

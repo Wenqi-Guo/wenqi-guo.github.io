@@ -6,7 +6,7 @@ name:
   given: Wenqi
   family: Guo
 links:
-  - icon: at-symbol
+  - icon: envelope
     url: mailto:wenqi.guo@example.com
 role: PhD Candidate
 affiliations:
