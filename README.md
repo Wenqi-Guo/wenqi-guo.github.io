@@ -1,6 +1,6 @@
 # Academic Website Template
 
-Build a personal academic website with Hugo and HugoBlox. The template includes Home, Research, and CV pages in English. Home and CV share an education timeline, so you only need to update it once.
+Build a personal academic website with Hugo and HugoBlox. The site includes Home, Research, and Publications pages in English. The CV link opens a PDF in the same tab.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ Open the [local preview](http://localhost:1313/). The browser refreshes automati
 
 ## Customize your profile
 
-Edit [data/authors/me.yaml](data/authors/me.yaml) with your own details. Keep the filename and `slug: me` unchanged so Home and CV can both find your profile.
+Edit [data/authors/me.yaml](data/authors/me.yaml) with your own details. Keep the filename and `slug: me` unchanged so the home page can find your profile.
 
 ```yaml
 schema: hugoblox/author/v1
@@ -27,6 +27,9 @@ name:
   display: "Your Name"
   given: "Your Given Name"
   family: "Your Family Name"
+links:
+  - icon: at-symbol
+    url: mailto:you@example.com
 role: "Your Position"
 affiliations:
   - name: "Your Institution"
@@ -46,6 +49,7 @@ education:
     end: "2022"
 ```
 
+- **Contact email** — Replace the address after `mailto:` with your public email. It appears directly below your name.
 - **Biography** — The `bio` field supplies the text under About on the home page. The YAML `|` marker lets you write multiple lines. Indent each line by two spaces.
 - **Education** — Entries appear in the order you list them. For an ongoing degree, set `current: true` to display Present as the end date. For a completed degree, provide both `start` and `end`. Put years in quotes.
 - **Profile photo** — Replace `assets/media/authors/me.jpg` with a square photo.
@@ -56,8 +60,9 @@ education:
 | Page | File | What to edit |
 | --- | --- | --- |
 | Home | [content/_index.md](content/_index.md) | Adjust the layout and background. To rename the About section, add `about_title: "About Me"` below `username: me` at the same indentation level. |
-| Research | [content/research.md](content/research.md) | Replace the text below the second `---` with your research interests, publications, and links. |
-| CV | [content/cv.md](content/cv.md) | Keep `education: me` to display the timeline. Add work experience, awards, and other sections in Markdown below the second `---`. |
+| Research | [content/research.md](content/research.md) | Replace the text below the second `---` with your research interests and links. |
+| Publications | [content/publications.md](content/publications.md) | Replace the placeholder with your list of publications. |
+| CV | [static/uploads/cv.pdf](static/uploads/cv.pdf) | Replace the PDF to update your CV. Changes to your profile do not update this file automatically. The old `/cv/` address also opens this PDF. |
 
 Edit navigation labels and links in [config/_default/menus.yaml](config/_default/menus.yaml). Items with lower `weight` values appear farther left. To change the timeline styling, edit [assets/css/custom.css](assets/css/custom.css).
 

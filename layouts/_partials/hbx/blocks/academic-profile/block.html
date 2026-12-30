@@ -11,6 +11,13 @@
       {{ end }}
       <div class="space-y-3">
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white leading-tight">{{ $profile.title }}</h1>
+        {{ range $profile.links }}
+          {{ if hasPrefix .url "mailto:" }}
+            <p class="text-base text-primary-600 dark:text-primary-400">
+              <a href="{{ .url }}" class="hover:underline [overflow-wrap:anywhere]">{{ strings.TrimPrefix "mailto:" .url }}</a>
+            </p>
+          {{ end }}
+        {{ end }}
         <p class="text-2xl font-semibold text-primary-600 dark:text-primary-400">{{ $profile.role }}</p>
         {{ range $profile.affiliations }}
           <p class="text-lg text-gray-700 dark:text-gray-300">

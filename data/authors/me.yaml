@@ -5,6 +5,9 @@ name:
   display: Wenqi Guo
   given: Wenqi
   family: Guo
+links:
+  - icon: at-symbol
+    url: mailto:wenqi.guo@example.com
 role: PhD Candidate
 affiliations:
   - name: Sun Yat-sen University

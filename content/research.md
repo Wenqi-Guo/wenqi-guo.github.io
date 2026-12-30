@@ -3,4 +3,4 @@ title: Research
 type: profile-page
 ---
 
-Research interests and publications will be added here!
+My research focuses on dust dynamics associated with active asteroids and planetary defense.

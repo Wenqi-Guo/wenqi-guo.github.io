@@ -1,3 +1,15 @@
+/* Equal side columns keep the menu centered independently of the controls. */
+@media (min-width: 64rem) {
+  #site-header .navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  #site-header .navbar > :last-child {
+    justify-self: end;
+  }
+}
+
 .education-timeline {
   --gap: 0.875rem;
   display: grid;
