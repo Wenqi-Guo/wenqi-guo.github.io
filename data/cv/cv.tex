@@ -1,0 +1,73 @@
+% 使用 pdfLaTeX 编译。英文简历的内容在本文件中维护，与网站资料相互独立。
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=50bp]{geometry}
+\usepackage[default]{sourcesanspro}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% 姓名、个人主页、学校、学院和身份。主页地址末尾不用加斜杠。
+\newcommand{\cvname}{Wenqi Guo}
+\newcommand{\homepage}{https://wenqi-guo.github.io}
+\newcommand{\university}{Sun Yat-sen University}
+\newcommand{\school}{School of Aeronautics and Astronautics}
+\newcommand{\role}{PhD Candidate}
+
+% 排版设置。修改正文时，直接跳到下方的“个人简介”或“教育经历”。
+\hypersetup{pdfauthor={\cvname},pdftitle={\cvname\space | Curriculum Vitae}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{21bp}%
+  {\fontsize{15bp}{18bp}\selectfont\color{blue}\textsc{#1}\par}%
+  \nobreak\vspace{5bp}\hrule height 0.55bp
+  \nobreak\vspace{14bp}%
+}
+
+\newcommand{\education}[4]{%
+  \par\addvspace{10bp}%
+  \hspace*{10bp}\begin{minipage}[t]{\dimexpr\linewidth-20bp\relax}
+    \fontsize{12bp}{17bp}\selectfont
+    \textbf{#2}\hfill #1\par
+    \textit{#3}\par
+    \textit{#4}
+  \end{minipage}\par
+}
+
+\begin{document}
+\raggedright
+\fontsize{12bp}{16bp}\selectfont
+
+% 页头
+{\fontsize{11.5bp}{19bp}\selectfont
+  {\fontsize{26bp}{28bp}\selectfont\bfseries\cvname}\hfill\university\par
+  \href{\homepage/}{\underline{\homepage}}\hfill\role\par
+}
+
+% 个人简介和研究方向。用 \textbf{...} 标出研究重点。
+\cvsection{About Me}
+I am a PhD candidate in the \school{} at \university.
+My research focuses on \textbf{dust dynamics associated with active asteroids}
+and \textbf{planetary defense}.
+
+% 教育经历。按时间倒序添加，四个参数依次为年份、学校、学位及专业、学院。
+\cvsection{Education}
+\education{2024 -- Present}{\university}
+  {\role{} in Aeronautical and Astronautical Science and Technology}
+  {\school}
+\education{2019 -- 2024}{\university}
+  {Bachelor's Degree in Aerospace Engineering}
+  {\school}
+
+% 奖项示例。需要时去掉下面两行开头的百分号，并替换示例文字。
+% \cvsection{Awards}
+% \textbf{Award name}, Awarding institution \hfill 2026\par
+
+% 论文示例。可复制条目并替换作者、题目、期刊、年份和 DOI 链接。
+% \cvsection{Publications}
+% \textbf{\cvname}, Coauthor. \href{https://doi.org/10.xxxx/xxxxx}{Article title}.
+% \textit{Journal name}, 2026.\par
+
+\end{document}

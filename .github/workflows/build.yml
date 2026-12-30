@@ -28,10 +28,10 @@ concurrency:
 jobs:
   build:
     if: github.repository_owner != 'HugoBlox'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     outputs:
-      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-id: ${{ steps.upload.outputs.artifact_id }}
     steps:
     - name: Checkout
       uses: actions/checkout@v6
@@ -122,6 +122,13 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-hugo-resources-
 
+    - name: Compile CV with pdfLaTeX
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends \
+          texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+        pnpm run cv
+
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v5
@@ -133,6 +140,9 @@ jobs:
       run: |
         echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
         hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+    - name: Verify the published CV
+      run: cmp static/uploads/cv.pdf public/uploads/cv.pdf
 
     - name: Generate Pagefind search index (if applicable)
       run: |

@@ -5,8 +5,9 @@
   "packageManager": "pnpm@10.14.0",
   "description": "Wenqi Guo’s academic website",
   "scripts": {
+    "cv": "node data/cv/build.mjs",
     "dev": "hugo server --disableFastRender",
-    "build": "hugo --minify && pnpm run pagefind",
+    "build": "pnpm run cv && hugo --minify && pnpm run pagefind",
     "pagefind": "pagefind --site public"
   },
   "dependencies": {

@@ -41,6 +41,16 @@ node_modules/
 # Generated Content
 # ============================================================================
 
+# Generated CV and local LaTeX files
+/static/uploads/cv.pdf
+/data/cv/build/
+/data/cv/*.aux
+/data/cv/*.out
+/data/cv/*.pdf
+/data/cv/*.synctex.gz
+/data/cv/*.fls
+/data/cv/*.fdb_latexmk
+
 # Pagefind search index
 pagefind/
 static/pagefind/
