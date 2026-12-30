@@ -43,6 +43,7 @@ node_modules/
 
 # Generated CV and local LaTeX files
 /static/uploads/cv.pdf
+/static/zh/uploads/cv.pdf
 /data/cv/build/
 /data/cv/*.aux
 /data/cv/*.out

@@ -12,7 +12,11 @@
           <h3 class="font-semibold text-gray-900 dark:text-white">{{ .degree }}</h3>
           <span class="text-sm font-medium">
             {{ with .start }}{{ . }} –– {{ end }}
-            {{ if .current }}Present{{ else }}{{ .end | default "Completed" }}{{ end }}
+            {{ if .current }}
+              {{ i18n "present" }}
+            {{ else }}
+              {{ .end | default (i18n "completed" | default "Completed") }}
+            {{ end }}
           </span>
           <p class="text-sm text-gray-700 dark:text-gray-300">{{ .institution }}</p>
         </div>

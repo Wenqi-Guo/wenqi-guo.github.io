@@ -1,6 +1,6 @@
 # Academic Website Template
 
-Build a personal academic website with Hugo and HugoBlox. The site includes Home, Research, Awards, and Publications pages in English. The CV link opens a PDF in the same tab.
+Build a personal academic website with Hugo and HugoBlox. English is the default at `/`. The 中文 or English link at the top right switches between translations of the current page. The CV link opens the matching PDF in the same tab.
 
 ## Quick start
 
@@ -66,33 +66,44 @@ education:
 | Publications | [content/publications.md](content/publications.md) | Replace the placeholder with your list of publications. |
 | CV | [data/cv/cv.tex](data/cv/cv.tex) | Edit the LaTeX source. The CV is independent of the home page profile. |
 
-Edit navigation labels and links in [config/_default/menus.yaml](config/_default/menus.yaml). Items with lower `weight` values appear farther left. To change the timeline styling, edit [assets/css/custom.css](assets/css/custom.css).
+## Maintain the Chinese translation
+
+- Keep each Chinese page beside the English source, using the same filename with a `.zh.md` suffix, such as [content/research.zh.md](content/research.zh.md). Hugo pairs the pages automatically and publishes Simplified Chinese under `/zh/`.
+- Edit [data/zh/authors/me.yaml](data/zh/authors/me.yaml) for the Chinese profile. It inherits the name, email and avatar from the English profile. Keep both education lists in sync, including the dates.
+- Edit [config/_default/params.zh.yaml](config/_default/params.zh.yaml) for the Chinese description and copyright notice. Shared Chinese labels live in [i18n/zh-cn.yaml](i18n/zh-cn.yaml).
+- Edit navigation labels and links in [config/_default/menus.yaml](config/_default/menus.yaml) and [config/_default/menus.zh.yaml](config/_default/menus.zh.yaml). Hugo adds the language prefix to each menu URL. Items with lower `weight` values appear farther left. To change the timeline styling, edit [assets/css/custom.css](assets/css/custom.css).
 
 ## Edit the CV
 
-Edit [data/cv/cv.tex](data/cv/cv.tex) and push the change to `main`. GitHub Actions compiles the PDF before building the site. A compilation error stops deployment and leaves the previous site online. The CV menu and the old `/cv/` address both open `/uploads/cv.pdf`.
+The two standalone LaTeX files are independent of the website profile. Update both when your details change.
 
-The first commands in the file set the name, homepage, university, school, and role. Edit the text under `About Me` and the `\education` entries directly. To add awards or publications, uncomment the examples at the end and replace the sample text.
+| Edition | Source | Compiler | Published URL |
+| --- | --- | --- | --- |
+| English | [cv.tex](data/cv/cv.tex) | pdfLaTeX | `/uploads/cv.pdf` |
+| 简体中文 | [cv-zh.tex](data/cv/cv-zh.tex) | XeLaTeX with xeCJK and Fandol | `/zh/uploads/cv.pdf` |
 
-**Overleaf** — Upload `cv.tex` to a blank project, set it as the main document, and select pdfLaTeX. Copy the edited source back to `data/cv/cv.tex` before pushing. The repository only tracks the source and build script.
+The first commands in each file set the name, homepage, university, school and role. Edit the introduction and the `\education` entries directly. The English file also includes commented examples for awards and publications.
 
-**Local preview** — Use TeX Live with pdfLaTeX and Source Sans Pro. On Ubuntu 24.04, install the packages used by the workflow.
+The legacy `/cv/` address still opens the English PDF. On Overleaf, upload the desired file as the main document, select its compiler and copy changes back to the same source file.
+
+For a local preview on Ubuntu 24.04, install the packages used by GitHub Actions.
 
 ```sh
 sudo apt-get update
-sudo apt-get install --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+sudo apt-get install --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-xetex texlive-lang-chinese
+pnpm run cv
 ```
 
-Run `pnpm run cv` from the project root after editing the file. Open `static/uploads/cv.pdf` to review it. Git ignores the generated PDF and intermediate files in `data/cv/build/`.
+Review `static/uploads/cv.pdf` and `static/zh/uploads/cv.pdf`. Git ignores both generated files and the intermediate files in `data/cv/build/`. GitHub Actions compiles and verifies both PDFs before deployment. A compilation error leaves the previous site online.
 
 ## Build and deploy
 
-Before publishing, review your profile, images, and all four pages and the CV. Update the following settings for your site.
+Before publishing, review your profile, images, and both translations of all four pages and both CVs. Update the following settings for your site.
 
 - In `config/_default/params.yaml`, set `name` and `description` under `hugoblox.identity` and review the footer copyright settings.
 - In `config/_default/hugo.yaml`, set `baseURL` to your site's URL, including the trailing slash. For a GitHub Pages project site, include the repository name in the URL.
 - In `package.json`, update the project name and description.
 
-Run `pnpm build` to compile the CV, build the static site, and generate the Pagefind search index. The deployable site is in `public/`.
+Run `pnpm build` to compile both CVs, build the static site, and generate the Pagefind search index. The deployable site is in `public/`.
 
 To deploy with GitHub Pages, open **Settings → Pages** in your repository and select **GitHub Actions** as the publishing source. Each push to `main` triggers the included workflow, which builds and deploys the site using the URL provided by GitHub Pages.

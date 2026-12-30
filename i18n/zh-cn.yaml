@@ -1,0 +1,10 @@
+- id: education
+  translation: 教育经历
+- id: present
+  translation: 至今
+- id: completed
+  translation: 已完成
+- id: published_with
+  translation: 本站使用 {hugoblox} 构建。
+- id: poweredby_button
+  translation: 创建你的网站 →

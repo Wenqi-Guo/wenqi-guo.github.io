@@ -1,0 +1,26 @@
+{{/* HugoBlox hardcodes these labels in its navbar and search modal. Translate
+     them at build time while retaining the theme's markup and search logic. */}}
+{{- $header := partial "components/headers/navbar.html" . -}}
+{{- $labels := dict
+  "Open Menu" "打开菜单"
+  "Close Menu" "关闭菜单"
+  "toggle search" "切换搜索"
+  "title=\"appearance\"" "title=\"切换外观\""
+  "Search for answers..." "搜索本站…"
+  "All Results" "全部结果"
+  "Quick Actions" "快捷操作"
+  "Trending Searches" "热门搜索"
+  "Untitled" "无标题"
+  "Searching..." "正在搜索…"
+  "Finding results for " "正在搜索 "
+  "No results found" "未找到结果"
+  "No results for " "未找到相关内容："
+  "Clear search" "清空搜索"
+  "Navigate" "移动"
+  " filters'" " 个筛选条件'"
+  "Powered by Hugo Blox" "由 Hugo Blox 提供支持"
+-}}
+{{- range $english, $chinese := $labels -}}
+  {{- $header = replace $header $english $chinese -}}
+{{- end -}}
+{{- replaceRE `\bSelect\b` "选择" $header | safeHTML -}}

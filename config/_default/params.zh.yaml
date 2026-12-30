@@ -1,0 +1,7 @@
+hugoblox:
+  identity:
+    description: Wenqi Guo，中山大学博士研究生，研究方向为活跃小行星的尘埃动力学与行星防御。
+  header:
+    style: navbar-zh
+  copyright:
+    notice: "© {year} {name}。本网站内容采用 {license} 许可协议。"

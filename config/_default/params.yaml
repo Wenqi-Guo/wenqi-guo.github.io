@@ -23,6 +23,7 @@ hugoblox:
     theme_toggle: true
     theme_picker: false
   footer:
+    language_switcher: false
     style: minimal
   copyright:
     notice: "© {year} {name}. This work is licensed under {license}"

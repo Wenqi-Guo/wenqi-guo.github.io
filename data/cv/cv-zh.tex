@@ -1,0 +1,59 @@
+% 使用 XeLaTeX 编译。与英文简历一样，本文件可单独上传至 Overleaf。
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=50bp]{geometry}
+\usepackage{xeCJK}
+\usepackage[default]{sourcesanspro}
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\cvname}{Wenqi Guo}
+\newcommand{\homepage}{https://wenqi-guo.github.io/zh/}
+\newcommand{\university}{中山大学}
+\newcommand{\school}{航空航天学院}
+\newcommand{\role}{博士研究生}
+
+\hypersetup{pdfauthor={\cvname},pdftitle={\cvname\space | 个人简历}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{21bp}%
+  {\fontsize{15bp}{18bp}\selectfont\color{blue}\textbf{#1}\par}%
+  \nobreak\vspace{5bp}\hrule height 0.55bp
+  \nobreak\vspace{14bp}%
+}
+
+\newcommand{\education}[4]{%
+  \par\addvspace{10bp}%
+  \hspace*{10bp}\begin{minipage}[t]{\dimexpr\linewidth-20bp\relax}
+    \fontsize{12bp}{18bp}\selectfont
+    \textbf{#2}\hfill #1\par
+    #3\par
+    #4
+  \end{minipage}\par
+}
+
+\begin{document}
+\raggedright
+\fontsize{12bp}{18bp}\selectfont
+
+{\fontsize{11.5bp}{19bp}\selectfont
+  {\fontsize{26bp}{28bp}\selectfont\bfseries\cvname}\hfill\university\par
+  \href{\homepage}{\underline{\homepage}}\hfill\role\par
+}
+
+\cvsection{个人简介}
+我是\university{}\school{}的\role{}，主要研究\textbf{活跃小行星的尘埃动力学}与\textbf{行星防御}。
+
+\cvsection{教育经历}
+\education{2024 -- 至今}{\university}
+  {航空宇航科学与技术，博士在读}
+  {\school}
+\education{2019 -- 2024}{\university}
+  {航空航天工程，学士}
+  {\school}
+
+\end{document}

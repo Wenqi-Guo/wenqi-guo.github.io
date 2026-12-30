@@ -2,7 +2,7 @@ imports:
   - path: github.com/HugoBlox/kit/modules/integrations/netlify
   - path: github.com/HugoBlox/kit/modules/blox
 
-# The CV is compiled by pdfLaTeX, so Hugo should skip it when reading site data.
+# The CVs are compiled separately, so Hugo should skip them when reading site data.
 mounts:
   - source: data
     target: data

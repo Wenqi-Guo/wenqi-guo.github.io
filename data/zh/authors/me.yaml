@@ -1,0 +1,16 @@
+# HugoBlox inherits the name, photo and contact details from the default profile.
+role: 博士研究生
+affiliations:
+  - name: 中山大学
+bio: |
+  我是中山大学航空航天学院的博士研究生，主要研究活跃小行星的尘埃动力学与行星防御。
+
+education:
+  - degree: 航空宇航科学与技术，博士在读
+    institution: 中山大学航空航天学院
+    start: "2024"
+    current: true
+  - degree: 航空航天工程，学士
+    institution: 中山大学航空航天学院
+    start: "2019"
+    end: "2024"

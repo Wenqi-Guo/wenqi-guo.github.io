@@ -1,0 +1,16 @@
+main:
+  - name: 首页
+    url: ""  # relLangURL resolves the language root even under a project subpath.
+    weight: 10
+  - name: 研究方向
+    url: research/
+    weight: 20
+  - name: 荣誉奖励
+    url: awards/
+    weight: 30
+  - name: 学术论文
+    url: publications/
+    weight: 40
+  - name: 个人简历
+    url: uploads/cv.pdf
+    weight: 50

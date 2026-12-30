@@ -1,0 +1,7 @@
+{{- range .page.Translations }}
+  <a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"
+     class="inline-flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium whitespace-nowrap hover:bg-gray-100 dark:hover:bg-gray-800">
+    {{ partial "functions/get_icon" (dict "name" "globe-alt" "attributes" "width='18' height='18' aria-hidden='true'") }}
+    {{ .Language.Label }}
+  </a>
+{{- end }}
