@@ -1,3 +1,5 @@
+- id: language_en
+  translation: 英文
 - id: education
   translation: 教育经历
 - id: present
